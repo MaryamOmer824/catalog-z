@@ -1,0 +1,417 @@
+/* Base Reset & Variables */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+:root {
+    --primary-color: #009999;
+    --primary-dark: #006666;
+    --text-color: #666666;
+    --light-bg: #f5f5f5;
+    --gray-border: #dddddd;
+}
+
+body {
+    color: var(--text-color);
+    background-color: #ffffff;
+    line-height: 1.6;
+}
+
+/* Global Container Centering */
+.container {
+    width: 85%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Navbar Setup */
+.navbar {
+    border-bottom: 1px solid var(--gray-border);
+    padding: 20px 0;
+    background: #fff;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    margin-left: 30px;
+    font-size: 18px;
+    font-weight: 500;
+    padding-bottom: 5px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary-color);
+}
+
+.nav-links a.active {
+    border-bottom: 3px solid var(--primary-color);
+}
+
+/* Fix: Hero Section Image Background & Center Align Search */
+.hero {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1473116763269-25544724652c?w=1600&auto=format&fit=crop&q=80');
+    background-size: cover;
+    background-position: center;
+    height: 420px; /* Perfect height matching original template */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.search-container {
+    display: flex;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.search-input {
+    flex: 1;
+    padding: 16px 20px;
+    border: none;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0 25px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background 0.3s;
+}
+
+.search-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+/* Page Headers alignment */
+.content-section {
+    padding: 60px 0;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.section-title {
+    color: var(--primary-color);
+    font-size: 28px;
+    font-weight: normal;
+}
+
+.page-counter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-color);
+}
+
+.page-input {
+    width: 40px;
+    text-align: center;
+    padding: 5px;
+    border: 1px solid var(--gray-border);
+    color: var(--primary-color);
+    outline: none;
+}
+
+/* Fix: Exact Sizing & Equal Grid for Images */
+.photo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -15px;
+}
+
+.photo-card {
+    flex: 0 0 calc(25% - 30px);
+    margin: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Image Uniform Aspect Ratio & Layout Fixes */
+.card-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 240px; /* This locks all images into the same square/rectangular bounds */
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 2px;
+    background-color: #f0f0f0; /* Fallback for slow loading images */
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This makes sure no image stretches out of proportion */
+    display: block;
+}
+
+/* Perfect Center Hover Overlay */
+.img-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.overlay-inner {
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    padding: 10px 25px;
+    font-size: 16px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.card-img-wrapper:hover .img-overlay {
+    opacity: 1;
+}
+
+.card-img-wrapper:hover .overlay-inner {
+    transform: scale(1);
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    font-size: 14px;
+    color: #999999;
+}
+
+/* Pagination Section styling */
+.pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 50px;
+    padding-top: 20px;
+}
+
+.btn-nav {
+    padding: 14px 35px;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.disabled-btn {
+    background-color: #e4e4e4;
+    color: #bcbcbc;
+    cursor: not-allowed;
+}
+
+.active-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.active-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+.page-numbers {
+    display: flex;
+    gap: 12px;
+}
+
+.page-num {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f4f4;
+    color: #999;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.page-num:hover:not(.active) {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.page-num.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Fix: Footer Re-alignment (Logos above Terms & Policy) */
+.footer {
+    background-color: var(--light-bg);
+    padding: 60px 0 20px 0;
+    border-top: 1px solid var(--gray-border);
+    margin-top: 60px;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    gap: 30px;
+}
+
+.footer-col {
+    flex: 1;
+}
+
+.footer-col h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.footer-col p, .footer-col ul {
+    font-size: 15px;
+    color: #666;
+}
+
+.footer-col a {
+    color: #0077cc;
+    text-decoration: none;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: #666;
+    text-decoration: none;
+}
+
+.footer-col ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* Vertical stacking for social column */
+.social-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Original template right alignment */
+}
+
+.social-icons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px; /* Space between icons and terms */
+}
+
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    color: #666;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+    text-decoration: none;
+}
+
+.social-icons a:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+/* Terms and Policy stacked neatly under icons */
+.legal-links {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+.legal-links a {
+    color: #666;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.legal-links a:hover {
+    color: var(--primary-color);
+}
+
+.footer-bottom {
+    border-top: 1px solid #dddddd;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+/* Media Queries */
+@media (max-width: 992px) {
+    .photo-card {
+        flex: 0 0 calc(50% - 30px);
+    }
+    .footer-grid {
+        flex-direction: column;
+    }
+    .social-col {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 576px) {
+    .photo-card {
+        flex: 0 0 100%;
+        margin: 15px 0;
+    }
+    .nav-container, .section-header, .pagination-container, .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
